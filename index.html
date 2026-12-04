@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121417">
+<title>Chest Coach Trainer</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="screen on">
+  <header class="top">
+    <h1>Chest Coach</h1>
+    <button class="ghost" id="btnSettings" aria-label="Settings">Settings</button>
+  </header>
+
+  <div class="today card">
+    <div class="today-head">
+      <div>
+        <p class="muted" id="phaseLabel">Phase 1 · Wall stage</p>
+        <h2>Today's workout</h2>
+      </div>
+      <button class="primary big" id="btnToday">Start</button>
+    </div>
+    <ol id="todayList" class="plan"></ol>
+  </div>
+
+  <h3 class="sec">Or train one exercise</h3>
+  <div id="exGrid" class="grid"></div>
+
+  <h3 class="sec">Recent sessions</h3>
+  <div id="history" class="history"></div>
+
+  <p class="fine">Your camera video never leaves this device. Only the numbers you choose to copy go to Chest Coach.</p>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen">
+  <header class="top">
+    <button class="ghost" data-back>Back</button>
+    <h1>Settings</h1>
+    <span></span>
+  </header>
+  <div class="card form">
+    <label>Voice language
+      <select id="setLang">
+        <option value="hi">हिंदी (Hindi)</option>
+        <option value="gu">ગુજરાતી (Gujarati)</option>
+        <option value="hi+gu">Hindi + Gujarati</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+    <button class="ghost" id="btnTestVoice">Play a test cue</button>
+    <label>Training phase
+      <select id="setPhase">
+        <option value="1">Phase 1 · Wall stage (start here)</option>
+        <option value="2">Phase 2 · Table / counter stage</option>
+        <option value="3">Phase 3 · Chair / bed stage</option>
+        <option value="4">Phase 4 · First real push-up</option>
+      </select>
+    </label>
+    <label>Rest between sets (seconds)
+      <input id="setRest" type="number" min="20" max="180" step="5" value="60">
+    </label>
+    <label>Camera
+      <select id="setCam">
+        <option value="user">Front camera (laptop / selfie)</option>
+        <option value="environment">Back camera (phone)</option>
+      </select>
+    </label>
+    <label>Tracking model
+      <select id="setModel">
+        <option value="lite">Fast (phones, older laptops)</option>
+        <option value="full">Accurate (newer devices)</option>
+      </select>
+    </label>
+    <label class="row"><input id="setCount" type="checkbox" checked> Say the rep count out loud</label>
+    <label class="row"><input id="setDebug" type="checkbox"> Show joint angles (for checking)</label>
+  </div>
+</section>
+
+<!-- WORKOUT -->
+<section id="workout" class="screen">
+  <div class="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+
+    <div class="hud-top">
+      <button class="pill" id="btnQuit">✕ Stop</button>
+      <div class="exname" id="exName">Wall push-up</div>
+      <div class="pill" id="setInfo">Set 1 / 3</div>
+    </div>
+
+    <div class="counter">
+      <div class="num" id="repNum">0</div>
+      <div class="of" id="repOf">of 8</div>
+      <div class="partial" id="partialNum"></div>
+    </div>
+
+    <div class="cue" id="cueBox"></div>
+    <div class="debug" id="debugBox"></div>
+
+    <div class="setup" id="setupBox">
+      <h2 id="setupTitle">Get in position</h2>
+      <p id="setupText"></p>
+      <div class="vis"><span id="visDot"></span><span id="visText">Looking for you…</span></div>
+      <button class="primary" id="btnBegin">I'm ready</button>
+    </div>
+
+    <div class="rest" id="restBox">
+      <p class="muted">Rest</p>
+      <div class="num" id="restNum">60</div>
+      <p id="restNext"></p>
+      <button class="ghost" id="btnSkipRest">Skip rest</button>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="bar"><i id="scoreBar"></i></div>
+      <span id="scoreText">Form —</span>
+      <button class="pill" id="btnEndSet">End set</button>
+    </div>
+    <div class="loading" id="loadBox"><div class="spin"></div><p id="loadText">Loading body tracking…</p></div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary" class="screen">
+  <header class="top">
+    <button class="ghost" data-back>Home</button>
+    <h1>Session done</h1>
+    <span></span>
+  </header>
+  <div class="card">
+    <div class="sumstats" id="sumStats"></div>
+    <table class="sumtable"><thead><tr><th>Exercise</th><th>Clean</th><th>Half</th><th>Form</th><th>Main fix</th></tr></thead><tbody id="sumRows"></tbody></table>
+  </div>
+  <div class="card">
+    <h3>Send to Chest Coach for advice</h3>
+    <p class="muted">Copy this, open Chest Coach in Claude, and paste it into “Log a workout”. You'll get personal advice for the next session.</p>
+    <textarea id="sumCode" readonly rows="4"></textarea>
+    <button class="primary" id="btnCopy">Copy for Chest Coach</button>
+    <span id="copyMsg" class="muted"></span>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

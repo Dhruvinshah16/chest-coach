@@ -1,0 +1,10 @@
+{
+  "name": "Chest Coach Trainer",
+  "short_name": "Chest Coach",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121417",
+  "theme_color": "#121417",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
