@@ -13,8 +13,19 @@
 </head>
 <body>
 
+<!-- LOCK -->
+<section id="lock" class="screen on">
+  <form class="lockbox" id="lockForm">
+    <h1>Chest Coach</h1>
+    <p class="muted">Enter your 4-digit PIN</p>
+    <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
+    <button class="primary big" type="submit">Unlock</button>
+    <p id="pinMsg" class="muted" role="alert"></p>
+  </form>
+</section>
+
 <!-- HOME -->
-<section id="home" class="screen on">
+<section id="home" class="screen">
   <header class="top">
     <h1>Chest Coach</h1>
     <button class="ghost" id="btnSettings" aria-label="Settings">Settings</button>

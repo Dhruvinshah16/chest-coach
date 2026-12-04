@@ -458,7 +458,25 @@ $("btnTestVoice").onclick = async () => { if (!Object.keys(CUES).length) CUES = 
 setInterval(() => { if (mode === "setup" && cur && cur.ex.kind !== "press" && visOkSince && performance.now() - visOkSince > 4000) beginSet(); }, 500);
 
 fetch("cues.json").then((r) => r.json()).then((c) => (CUES = c)).catch(() => {});
-show("home");
+
+/* ---------------- PIN lock (deters casual visitors; this device remembers the unlock) ---------------- */
+const PIN_HASH = "1cc5102c10e4d4234d097c1c669b1a13cf0e3f5c9f7de87d4f99c4e0356b3271";
+async function pinHash(pin) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("chestcoach-v1:" + pin));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+let pinTries = 0;
+$("lockForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const pin = $("pinIn").value.trim();
+  if ((await pinHash(pin)) === PIN_HASH) { store.set("unlock", PIN_HASH); show("home"); }
+  else {
+    pinTries++; $("pinIn").value = "";
+    $("pinMsg").textContent = pinTries >= 5 ? "Too many tries. Wait 30 seconds." : "Wrong PIN. Try again.";
+    if (pinTries >= 5) { $("pinIn").disabled = true; setTimeout(() => { $("pinIn").disabled = false; pinTries = 0; $("pinMsg").textContent = ""; }, 30000); }
+  }
+});
+if (store.get("unlock") === PIN_HASH) show("home"); else { show("lock"); $("pinIn").focus(); }
 
 // Test hook: feed synthetic landmarks without a camera (used to check the form rules).
 window.__cc = {
